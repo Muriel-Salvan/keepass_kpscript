@@ -4,16 +4,13 @@ require 'keepass_kpscript/select'
 require 'keepass_kpscript/database'
 
 module KeepassKpscript
-
   # Drives an instance of KPScript
   class Kpscript
-
     # Constructor
     #
-    # Parameters::
-    # * *cmd* (String): The KPScript command line
-    # * *debug* (Boolean): Do we activate debugging logs? [default: false]
-    #     Warning: Those logs can contain passwords and secrets from your database. Only use it in a local environment.
+    # @param cmd [String] The KPScript command line
+    # @param debug [Boolean] Do we activate debugging logs?
+    #   Warning: Those logs can contain passwords and secrets from your database. Only use it in a local environment.
     def initialize(cmd, debug: false)
       @cmd = cmd
       @debug = debug
@@ -22,31 +19,26 @@ module KeepassKpscript
     # Open a database using this KPScript instance.
     # At least 1 of password, password_enc or key_file is mandatory.
     #
-    # Parameters::
-    # * *database_file* (String): Path to the database file
-    # * *password* (String, SecretString or nil): Password opening the database, or nil if none [default: nil].
-    # * *password_enc* (String, SecretString or nil): Encrypted password opening the database, or nil if none [default: nil].
-    # * *key_file* (String, SecretString or nil): Key file path opening the database, or nil if none [default: nil].
-    # Result::
-    # * Database: The database
+    # @param database_file [String] Path to the database file
+    # @param password [String, SecretString, nil] Password opening the database, or nil if none
+    # @param password_enc [String, SecretString, nil] Encrypted password opening the database, or nil if none
+    # @param key_file [String, SecretString, nil] Key file path opening the database, or nil if none
+    # @return [Database] The database
     def open(database_file, password: nil, password_enc: nil, key_file: nil)
       Database.new(self, database_file, password:, password_enc:, key_file:)
     end
 
     # Shortcut to get easily access to selectors
     #
-    # Result::
-    # * Select: A new entries selector
+    # @return [Select] A new entries selector
     def select
       Select.new
     end
 
     # Encrypt a password so that it can be used to open databases without using the real password
     #
-    # Parameters:
-    # * *password* (String or SecretString): Password to be encrypted
-    # Result::
-    # * String: The encrypted password
+    # @param password [String, SecretString] Password to be encrypted
+    # @return [String] The encrypted password
     def encrypt_password(password)
       password_enc = nil
       # We use a temporary database to encypt the password
@@ -65,10 +57,8 @@ module KeepassKpscript
 
     # Run KPScript with a given list of arguments
     #
-    # Parameters::
-    # * *args* (Array<String or SecretString>): List of arguments that are given to the KPScript command-line
-    # Result::
-    # * String: The stdout of the command (without the last status line)
+    # @param args [Array<String, SecretString>] List of arguments that are given to the KPScript command-line
+    # @return [String] The stdout of the command (without the last status line)
     def run(*args)
       args.flatten!
       resulting_stdout = nil
@@ -99,14 +89,10 @@ module KeepassKpscript
     # Issue some debugging logs, if debug is activated.
     # Secret strings will be displayed unprotected by those logs.
     #
-    # Parameters::
-    # * Proc: Code giving the message to be displayed
-    #   * Result::
-    #     * String: Message to display
+    # @yield Code giving the message to be displayed
+    # @yieldreturn [String, SecretString] Message to display
     def log_debug
       puts "[ DEBUG ] - #{yield.to_unprotected}" if @debug
     end
-
   end
-
 end
