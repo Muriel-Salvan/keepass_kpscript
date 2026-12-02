@@ -1,3 +1,9 @@
+# [v2.0.0](https://github.com/Muriel-Salvan/keepass_kpscript/compare/v1.1.1...v2.0.0) (2026-12-02 17:47:20)
+
+### Breaking changes
+
+* [breaking: update to Ruby 4, update dependencies, modernize the pipeline and reorganize test suite](https://github.com/Muriel-Salvan/keepass_kpscript/commit/1d4d40e7840ae0765bc36b2e8325e7362492fae2)
+
 # [v1.1.1](https://github.com/Muriel-Salvan/keepass_kpscript/compare/v1.1.0...v1.1.1) (2022-12-31 12:36:42)
 
 ### Patches
