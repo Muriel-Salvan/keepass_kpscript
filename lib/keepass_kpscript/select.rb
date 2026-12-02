@@ -1,9 +1,7 @@
 module KeepassKpscript
-
   # Define rules to select entries from a Keepass database.
   # Those rules are taken from https://keepass.info/help/v2_dev/scr_sc_index.html#editentry
   class Select
-
     # Constructor
     def initialize
       @selectors = []
@@ -11,10 +9,8 @@ module KeepassKpscript
 
     # Select a set of given field values
     #
-    # Parameters::
-    # * *selection* (Hash<String or Symbol, String>): Set of { field_name => field_value } to be selected.
-    # Result::
-    # * self: The selector itself, useful for chaining
+    # @param selection [Hash{String, Symbol => String}] Set of `field name => field value` to be selected
+    # @return [self] The selector itself, useful for chaining
     def fields(selection)
       selection.each do |field_name, field_value|
         @selectors << "-ref-#{field_name}:\"#{field_value}\""
@@ -24,10 +20,8 @@ module KeepassKpscript
 
     # Select a UUID
     #
-    # Parameters::
-    # * *id* (String): The UUID
-    # Result::
-    # * self: The selector itself, useful for chaining
+    # @param id [String] The UUID
+    # @return [self] The selector itself, useful for chaining
     def uuid(id)
       @selectors << "-refx-UUID:#{id}"
       self
@@ -35,10 +29,8 @@ module KeepassKpscript
 
     # Select a list of tags
     #
-    # Parameters::
-    # * *lst_tags* (Array<String>): List of tags to select
-    # Result::
-    # * self: The selector itself, useful for chaining
+    # @param lst_tags [Array<String>] List of tags to select
+    # @return [self] The selector itself, useful for chaining
     def tags(*lst_tags)
       @selectors << "-refx-Tags:\"#{lst_tags.flatten.join(',')}\""
       self
@@ -46,32 +38,26 @@ module KeepassKpscript
 
     # Select entries that expire
     #
-    # Parameters:
-    # * *switch* (Boolean): Do we select entries that expire? [default = true]
-    # Result::
-    # * self: The selector itself, useful for chaining
-    def expires(switch = true)
+    # @param switch [Boolean] Do we select entries that expire?
+    # @return [self] The selector itself, useful for chaining
+    def expires(switch: true)
       @selectors << "-refx-Expires:#{switch ? 'true' : 'false'}"
       self
     end
 
     # Select entries that have expired
     #
-    # Parameters:
-    # * *switch* (Boolean): Do we select entries that have expired? [default = true]
-    # Result::
-    # * self: The selector itself, useful for chaining
-    def expired(switch = true)
+    # @param switch [Boolean] Do we select entries that have expired?
+    # @return [self] The selector itself, useful for chaining
+    def expired(switch: true)
       @selectors << "-refx-Expired:#{switch ? 'true' : 'false'}"
       self
     end
 
     # Select entries that have a given parent group
     #
-    # Parameters:
-    # * *group_name* (String): Name of the parent group
-    # Result::
-    # * self: The selector itself, useful for chaining
+    # @param group_name [String] Name of the parent group
+    # @return [self] The selector itself, useful for chaining
     def group(group_name)
       @selectors << "-refx-Group:\"#{group_name}\""
       self
@@ -79,10 +65,8 @@ module KeepassKpscript
 
     # Select entries that have a given group path
     #
-    # Parameters:
-    # * *group_path_entries* (Array<String>): Group path
-    # Result::
-    # * self: The selector itself, useful for chaining
+    # @param group_path_entries [Array<String>] Group path
+    # @return [self] The selector itself, useful for chaining
     def group_path(*group_path_entries)
       @selectors << "-refx-GroupPath:\"#{group_path_entries.flatten.join('/')}\""
       self
@@ -90,8 +74,7 @@ module KeepassKpscript
 
     # Select all entries
     #
-    # Result::
-    # * self: The selector itself, useful for chaining
+    # @return [self] The selector itself, useful for chaining
     def all
       @selectors << '-refx-All'
       self
@@ -99,12 +82,9 @@ module KeepassKpscript
 
     # Return the command-line string selecting the entries
     #
-    # Result::
-    # * String: The command-line string
+    # @return [String] The command-line string
     def to_s
       @selectors.join(' ')
     end
-
   end
-
 end

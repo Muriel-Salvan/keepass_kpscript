@@ -1,7 +1,5 @@
 describe KeepassKpscript::Database do
-
   shared_examples 'a database' do
-
     subject(:database) { kpscript.open('/path/to/my_db.kdbx', password: 'MyPassword') }
 
     let(:kpscript) { KeepassKpscript.use('/path/to/KPScript.exe', debug:) }
@@ -34,7 +32,10 @@ describe KeepassKpscript::Database do
           }
         ]
       ]
-      expect { database.password_for('MyEntryTitle') }.to raise_error 'Error while executing /path/to/KPScript.exe "/path/to/my_db.kdbx" -pw:"XXXXX" -c:GetEntryString -ref-Title:"MyEntryTitle" -Field:"Password" (exit status: 1)'
+      expect do
+        database.password_for('MyEntryTitle')
+      end.to raise_error 'Error while executing /path/to/KPScript.exe "/path/to/my_db.kdbx" -pw:"XXXXX" -c:GetEntryString ' \
+                         '-ref-Title:"MyEntryTitle" -Field:"Password" (exit status: 1)'
     end
 
     it 'fails with an error silencing secrets when KPScript returns an error message' do
@@ -44,7 +45,10 @@ describe KeepassKpscript::Database do
           'E: Error reading database.'
         ]
       ]
-      expect { database.password_for('MyEntryTitle') }.to raise_error 'Error returned by /path/to/KPScript.exe "/path/to/my_db.kdbx" -pw:"XXXXX" -c:GetEntryString -ref-Title:"MyEntryTitle" -Field:"Password": E: Error reading database.'
+      expect do
+        database.password_for('MyEntryTitle')
+      end.to raise_error 'Error returned by /path/to/KPScript.exe "/path/to/my_db.kdbx" -pw:"XXXXX" -c:GetEntryString ' \
+                         '-ref-Title:"MyEntryTitle" -Field:"Password": E: Error reading database.'
     end
 
     it 'reads entries string' do
@@ -91,7 +95,6 @@ describe KeepassKpscript::Database do
       fail_if_no_entry: '-FailIfNoEntry',
       spr: '-Spr'
     }.each do |keyword, kpscript_flag|
-
       it "reads entries string with #{keyword} flag" do
         expect_calls_to_kpscript [
           [
@@ -130,7 +133,6 @@ describe KeepassKpscript::Database do
         expect(leaked_values.map(&:to_s)).to eq %w[XXXXX XXXXX XXXXX]
         expect(leaked_values.map(&:to_unprotected)).to eq ["\x00\x00\x00\x00\x00\x00", "\x00\x00\x00\x00\x00\x00", "\x00\x00\x00\x00\x00\x00"]
       end
-
     end
 
     # All edit entries test cases
@@ -150,7 +152,6 @@ describe KeepassKpscript::Database do
         create_backup: true
       } => '-set-Field1:"Value1" -set-Field2:"Value2" -setx-Icon:7 -setx-ExpiryTime:"2021-06-30T15:12:11" -CreateBackup'
     }.each do |kwargs, expected_args|
-
       it "edit entries using #{kwargs}" do
         expect_calls_to_kpscript [
           [
@@ -160,7 +161,6 @@ describe KeepassKpscript::Database do
         ]
         expect { database.edit_entries(kpscript.select.all, **kwargs) }.not_to raise_error
       end
-
     end
 
     it 'detaches binaries' do
@@ -208,7 +208,8 @@ describe KeepassKpscript::Database do
     it 'exports the database with a group path selected' do
       expect_calls_to_kpscript [
         [
-          '/path/to/KPScript.exe "/path/to/my_db.kdbx" -pw:"MyPassword" -c:Export -Format:"Export Format" -OutFile:"/path/to/export_file" -GroupPath:"Group1/Group2/Group3"',
+          '/path/to/KPScript.exe "/path/to/my_db.kdbx" -pw:"MyPassword" -c:Export -Format:"Export Format" ' \
+          '-OutFile:"/path/to/export_file" -GroupPath:"Group1/Group2/Group3"',
           'OK: Operation completed successfully.'
         ]
       ]
@@ -218,29 +219,24 @@ describe KeepassKpscript::Database do
     it 'exports the database with an XSL file specified' do
       expect_calls_to_kpscript [
         [
-          '/path/to/KPScript.exe "/path/to/my_db.kdbx" -pw:"MyPassword" -c:Export -Format:"Export Format" -OutFile:"/path/to/export_file" -XslFile:"/path/to/xsl_file.xsl"',
+          '/path/to/KPScript.exe "/path/to/my_db.kdbx" -pw:"MyPassword" -c:Export -Format:"Export Format" ' \
+          '-OutFile:"/path/to/export_file" -XslFile:"/path/to/xsl_file.xsl"',
           'OK: Operation completed successfully.'
         ]
       ]
       expect { database.export('Export Format', '/path/to/export_file', xsl_file: '/path/to/xsl_file.xsl') }.not_to raise_error
     end
-
   end
 
   context 'without debug' do
-
     it_behaves_like 'a database' do
       let(:debug) { false }
     end
-
   end
 
   context 'with debug' do
-
     it_behaves_like 'a database' do
       let(:debug) { true }
     end
-
   end
-
 end
