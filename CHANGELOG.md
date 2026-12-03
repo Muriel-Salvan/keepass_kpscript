@@ -1,3 +1,15 @@
+# [v2.0.1](https://github.com/Muriel-Salvan/keepass_kpscript/compare/v2.0.0...v2.0.1) (2026-12-03 18:29:20)
+
+## Global changes
+### Patches
+
+* [chore(lint): add rubocop-yard plugin to RuboCop config](https://github.com/Muriel-Salvan/keepass_kpscript/commit/6531d545fd0f5b7b0e758f90d62fc9a4364dd1bb)
+
+## Changes for lint
+### Patches
+
+* [chore(lint): add rubocop-yard plugin to RuboCop config](https://github.com/Muriel-Salvan/keepass_kpscript/commit/6531d545fd0f5b7b0e758f90d62fc9a4364dd1bb)
+
 # [v2.0.0](https://github.com/Muriel-Salvan/keepass_kpscript/compare/v1.1.1...v2.0.0) (2026-12-02 17:47:20)
 
 ### Breaking changes
